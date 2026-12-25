@@ -1,6 +1,70 @@
 import { Github, Linkedin, Twitter } from 'lucide-react';
 import { teamMembers } from '../data/siteData.js';
 
+function TeamMemberCard({ member, index }) {
+  const socialLinks = [
+    { key: 'linkedin', url: member.socials?.linkedin, label: 'LinkedIn', Icon: Linkedin },
+    { key: 'github', url: member.socials?.github, label: 'GitHub', Icon: Github },
+    { key: 'twitter', url: member.socials?.twitter, label: 'X', Icon: Twitter },
+  ].filter((item) => Boolean(item.url && item.url.trim()));
+
+  const hasRole = Boolean(member.role && member.role.trim());
+  const responsibilities = Array.isArray(member.responsibilities)
+    ? member.responsibilities.filter((item) => item && item.trim())
+    : [];
+
+  return (
+    <article
+      className="team-card reveal"
+      style={{ '--delay': `${index * 75}ms` }}
+    >
+      <div className="team-photo-frame">
+        <img
+          src={member.photo}
+          alt={member.name}
+          className="team-photo"
+          style={{ objectPosition: member.objectPosition || 'center top' }}
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+        />
+        <span className="team-index">{member.id}</span>
+      </div>
+
+      <div className="team-card-body">
+        <h3 className="team-name">{member.name}</h3>
+        {hasRole && <p className="team-role">{member.role}</p>}
+        {responsibilities.length > 0 && (
+          <ul className="team-responsibilities">
+            {responsibilities.map((item) => (
+              <li key={item}>
+                <span className="team-resp-dot" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {socialLinks.length > 0 && (
+          <div className="team-socials">
+            {socialLinks.map(({ key, url, label, Icon }) => (
+              <a
+                key={key}
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${member.name} on ${label}`}
+              >
+                <Icon size={14} />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export default function Team() {
   return (
     <section className="team-section section" id="team">
@@ -22,34 +86,7 @@ export default function Team() {
 
         <div className="team-grid">
           {teamMembers.map((member, index) => (
-            <article
-              key={member.id}
-              className="team-card reveal"
-              style={{ '--delay': `${index * 75}ms` }}
-            >
-              <div className="team-avatar-wrap">
-                <div className="team-avatar-ring" aria-hidden="true" />
-                <div className="team-avatar">{member.initials}</div>
-                <span className="team-index">{member.id}</span>
-              </div>
-
-              <h3>{member.name}</h3>
-              <p className="team-role">{member.role}</p>
-              <span className="team-specialty">{member.specialty}</span>
-              <p className="team-bio">{member.bio}</p>
-
-              <div className="team-socials">
-                <a href="#contact" aria-label={`${member.name} on LinkedIn`}>
-                  <Linkedin size={14} />
-                </a>
-                <a href="#contact" aria-label={`${member.name} on GitHub`}>
-                  <Github size={14} />
-                </a>
-                <a href="#contact" aria-label={`${member.name} on X`}>
-                  <Twitter size={14} />
-                </a>
-              </div>
-            </article>
+            <TeamMemberCard key={member.id} member={member} index={index} />
           ))}
         </div>
       </div>

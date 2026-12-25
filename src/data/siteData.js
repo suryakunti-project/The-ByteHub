@@ -190,38 +190,96 @@ export const projects = [
   },
 ];
 
+// Exact 5 ByteHub team members in required order.
+// Place each original unmodified photograph in public/images/team/:
+//   anubhab-naskar.jpg, surya-kunti.jpg, suvro-koyal.jpg,
+//   ashranu-mandal.jpg, diganta-mondal.jpg
+// Fill role, bio, and socials with real details only — empty fields stay hidden.
 export const teamMembers = [
   {
     id: '01',
-    name: 'Aarav Mehta',
-    role: 'Founder & Lead Architect',
-    initials: 'AM',
-    specialty: 'Product Strategy · Full-Stack Systems',
-    bio: 'Leads technical direction and turns ambitious concepts into scalable digital platforms.',
+    name: 'Anubhab Naskar',
+    photo: '/images/team/anubhab-naskar.jpg',
+    objectPosition: 'center 18%',
+    role: 'Founder & CEO',
+    responsibilities: [
+      'Company Management',
+      'Business Planning & Strategy',
+      'Project Leadership',
+    ],
+    socials: {
+      linkedin: '',
+      github: '',
+      twitter: '',
+    },
   },
   {
     id: '02',
-    name: 'Nisha Kapoor',
-    role: 'Creative Director',
-    initials: 'NK',
-    specialty: 'Brand Identity · UI/UX Craft',
-    bio: 'Shapes futuristic visual systems, cinematic interfaces, and cohesive brand storytelling.',
+    name: 'Surya Kunti',
+    photo: '/images/team/surya-kunti.jpg',
+    objectPosition: 'center 18%',
+    role: 'Frontend Developer & Website Planner',
+    responsibilities: [
+      'Frontend Development',
+      'Website Planning & Analysis',
+      'UI Design & Structure',
+    ],
+    socials: {
+      linkedin: '',
+      github: '',
+      twitter: '',
+    },
   },
   {
     id: '03',
-    name: 'Rohan Kulkarni',
-    role: 'AI & 3D Engineer',
-    initials: 'RK',
-    specialty: 'WebGL · Applied AI · Automation',
-    bio: 'Builds interactive Three.js installations and practical AI-powered product workflows.',
+    name: 'Suvro Koyal',
+    photo: '/images/team/suvro-koyal.jpg',
+    objectPosition: '58% 16%',
+    role: 'Backend Developer & Deployment Engineer',
+    responsibilities: [
+      'Backend & Database Development',
+      'Database Management',
+      'Website Deployment',
+    ],
+    socials: {
+      linkedin: '',
+      github: '',
+      twitter: '',
+    },
   },
   {
     id: '04',
-    name: 'Maya Verma',
-    role: 'Digital Solutions Lead',
-    initials: 'MV',
-    specialty: 'Growth Strategy · Client Delivery',
-    bio: 'Connects creative execution with measurable business outcomes from concept to launch.',
+    name: 'Ashranu Mandal',
+    photo: '/images/team/ashranu-mandal.jpg',
+    objectPosition: 'center top',
+    role: 'Backend & API Developer',
+    responsibilities: [
+      'API Development',
+      'Database Management',
+      'Backend Functionality',
+    ],
+    socials: {
+      linkedin: '',
+      github: '',
+      twitter: '',
+    },
+  },
+  {
+    id: '05',
+    name: 'Diganta Mondal',
+    photo: '/images/team/diganta-mondal.jpg',
+    objectPosition: 'center 20%',
+    role: 'Website Testing & Quality Assurance',
+    responsibilities: [
+      'Complete Website Testing',
+      'Bug Detection & Fixing',
+      'Functionality & Performance Checking',
+    ],
+    socials: {
+      linkedin: '',
+      github: '',
+      twitter: '',
+    },
   },
 ];
 
